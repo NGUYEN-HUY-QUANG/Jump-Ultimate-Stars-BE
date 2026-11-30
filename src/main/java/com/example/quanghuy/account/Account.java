@@ -14,49 +14,61 @@ import jakarta.persistence.Table;
 @Table(name = "accounts")
 public class Account {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	@Column(nullable = false, unique = true, length = 30)
-	private String username;
+    @Column(nullable = false, unique = true, length = 30)
+    private String username;
 
-	@Column(nullable = false, length = 60)
-	private String passwordHash;
+    @Column(nullable = false, length = 60)
+    private String passwordHash;
 
-	@Column(nullable = false, updatable = false)
-	private Instant createdAt;
+    // default 0 để các tài khoản cũ trong DB không bị lỗi khi thêm cột
+    @Column(name = "max_score", nullable = false, columnDefinition = "integer default 0")
+    private int maxScore;
 
-	protected Account() {
-	}
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
 
-	public Account(String username, String passwordHash) {
-		this.username = username;
-		this.passwordHash = passwordHash;
-	}
+    protected Account() {
+    }
 
-	@PrePersist
-	void setCreatedAt() {
-		createdAt = Instant.now();
-	}
+    public Account(String username, String passwordHash) {
+        this.username = username;
+        this.passwordHash = passwordHash;
+    }
 
-	public Long getId() {
-		return id;
-	}
+    @PrePersist
+    void setCreatedAt() {
+        createdAt = Instant.now();
+    }
 
-	public String getUsername() {
-		return username;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public String getPasswordHash() {
-		return passwordHash;
-	}
+    public String getUsername() {
+        return username;
+    }
 
-	public void setPasswordHash(String passwordHash) {
-		this.passwordHash = passwordHash;
-	}
+    public String getPasswordHash() {
+        return passwordHash;
+    }
 
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public int getMaxScore() {
+        return maxScore;
+    }
+
+    public void setMaxScore(int maxScore) {
+        this.maxScore = maxScore;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }
