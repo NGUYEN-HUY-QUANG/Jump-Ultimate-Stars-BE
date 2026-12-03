@@ -68,6 +68,18 @@ public class AuthService {
         return account;
     }
 
+    /** Lưu tiến độ vượt ải: chỉ ghi khi cao hơn max_tower đang có. */
+    public Account submitTower(String rawUsername, int tower) {
+        String username = normalizeUsername(rawUsername);
+        Account account = accounts.findByUsername(username)
+            .orElseThrow(() -> new AuthException("Không tìm thấy tài khoản."));
+        if (tower > account.getMaxTower()) {
+            account.setMaxTower(tower);
+            accounts.save(account);
+        }
+        return account;
+    }
+
     private String normalizeUsername(String username) {
         if (username == null) {
             throw new AuthException("Tên đăng nhập không được để trống.");

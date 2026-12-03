@@ -44,6 +44,11 @@ public class AuthController {
         return AccountResponse.from(authService.submitScore(request.username(), request.score()));
     }
 
+    @PostMapping("/submit-tower")
+    public AccountResponse submitTower(@RequestBody TowerRequest request) {
+        return AccountResponse.from(authService.submitTower(request.username(), request.tower()));
+    }
+
     @ExceptionHandler(AuthService.AuthException.class)
     public ResponseEntity<Map<String, String>> handleAuthError(AuthService.AuthException exception) {
         return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
@@ -52,10 +57,11 @@ public class AuthController {
     public record Credentials(String username, String password) {}
     public record ChangePasswordRequest(String username, String currentPassword, String newPassword) {}
     public record ScoreRequest(String username, int score) {}
-    public record AccountResponse(Long id, String username, Instant createdAt, int maxScore) {
+    public record TowerRequest(String username, int tower) {}
+    public record AccountResponse(Long id, String username, Instant createdAt, int maxScore, int maxTower) {
         static AccountResponse from(Account account) {
             return new AccountResponse(account.getId(), account.getUsername(),
-                account.getCreatedAt(), account.getMaxScore());
+                account.getCreatedAt(), account.getMaxScore(), account.getMaxTower());
         }
     }
 }

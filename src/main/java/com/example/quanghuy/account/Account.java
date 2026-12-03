@@ -28,6 +28,9 @@ public class Account {
     @Column(name = "max_score", nullable = false, columnDefinition = "integer default 0")
     private int maxScore;
 
+    @Column(name = "max_tower", nullable = false, columnDefinition = "integer default 0")
+    private int maxTower;
+
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -70,5 +73,13 @@ public class Account {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public int getMaxTower() {
+        return maxTower;
+    }
+
+    public void setMaxTower(int maxTower) {
+        this.maxTower = maxTower;
     }
 }
